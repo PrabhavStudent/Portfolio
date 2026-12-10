@@ -3,238 +3,609 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prabhav Singh | Software Developer</title>
+    <meta name="description" content="Prabhav Singh — AI/ML Engineer &amp; Full-Stack Software Engineer building healthcare deep-learning pipelines, federated medical imaging systems, and production web platforms.">
+    <meta name="theme-color" content="#070709">
+    <title>Prabhav Singh — AI/ML &amp; Full-Stack Systems Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Top Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Ambient Grid & Crimson Glow Background -->
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-vignette" aria-hidden="true"></div>
+
     <!-- Navigation -->
-    <nav id="navbar">
-        <div class="nav-container">
-            <div class="logo">PS</div>
+    <header class="site-header" id="navbar">
+        <nav class="nav-container" aria-label="Primary Navigation">
+            <a href="#home" class="brand" aria-label="Prabhav Singh Home">
+                <span class="brand-mark">PS</span>
+                <span class="brand-text">PRABHAV<span class="accent-dot">.</span>DEV</span>
+            </a>
+
             <ul class="nav-links" id="navLinks">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#achievements">Achievements</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#certifications" class="nav-link">Credentials</a></li>
+                <li><a href="#skills" class="nav-link">Stack</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
-            <div class="menu-toggle" id="menuToggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    </nav>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-bg"></div>
-        <div class="particles" id="particles"></div>
-        <div class="hero-content">
-            <h1>Prabhav Singh</h1>
-            <p class="tagline">Full Stack Developer | AI Enthusiast | Problem Solver</p>
-            <div class="cta-buttons">
-                <a href="#projects" class="btn btn-primary glow">View My Work</a>
-                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+            <div class="nav-actions">
+                <button type="button" class="cmd-trigger" id="cmdTrigger" aria-label="Open quick command menu">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <span>Quick Menu</span>
+                    <kbd>Ctrl K</kbd>
+                </button>
+                <a href="mailto:chaudharyprabhav01@gmail.com" class="btn btn-sm btn-primary">Hire / Connect</a>
+                <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
             </div>
-        </div>
-    </section>
+        </nav>
+    </header>
 
-    <!-- About Section -->
-    <section id="about" class="fade-in">
-        <h2 class="section-title">About Me</h2>
-        <div class="about">
-            <div class="about-content">
-                <h3>Crafting Digital Excellence</h3>
-                <p>
-                    I'm a passionate Computer Science student at Jaypee University, combining technical expertise with creative innovation. 
-                    With a strong foundation in full-stack development and AI/ML, I transform complex problems into elegant solutions.
-                </p>
-                <p>
-                    Currently pursuing my B.Tech with a CGPA of 7.68, I've developed expertise across multiple domains - from building 
-                    sophisticated financial prediction models to creating robust system-level applications. My journey is driven by curiosity 
-                    and a commitment to pushing technological boundaries.
-                </p>
-                <div class="stats">
-                    <div class="stat-card">
-                        <div class="stat-number">30+</div>
-                        <div class="stat-label">Problems Solved</div>
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="particles" id="particles" aria-hidden="true"></div>
+
+            <div class="hero-shell">
+                <div class="hero-left">
+                    <div class="status-pill">
+                        <span class="pulse-dot" aria-hidden="true"></span>
+                        <span>Final-Year B.Tech CSE (JUIT, 2027) &bull; Ex-AI/ML Intern @ Diagno+</span>
                     </div>
-                    <div class="stat-card">
-                        <div class="stat-number">5+</div>
-                        <div class="stat-label">Technologies Mastered</div>
+
+                    <h1>
+                        Prabhav Singh<span class="accent-dot">.</span>
+                    </h1>
+
+                    <p class="hero-role">
+                        <span class="role-prefix">&gt;_</span>
+                        <span id="typedRole">AI/ML &amp; Full-Stack Systems Engineer</span>
+                    </p>
+
+                    <p class="hero-summary">
+                        Final-year B.Tech CSE engineer at <strong>JUIT Solan</strong> building production healthcare deep-learning pipelines, privacy-preserving federated medical imaging systems, and scalable full-stack AI applications.
+                    </p>
+
+                    <!-- Direct Clickable Contact Strip -->
+                    <div class="direct-strip" aria-label="Direct contact links">
+                        <a href="mailto:chaudharyprabhav01@gmail.com" class="direct-chip" title="Open default email client">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                            <span>chaudharyprabhav01@gmail.com</span>
+                        </a>
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=chaudharyprabhav01@gmail.com" target="_blank" rel="noopener noreferrer" class="direct-chip direct-chip-accent" title="Compose directly in Gmail">
+                            <span>Open in Gmail ↗</span>
+                        </a>
+                        <a href="tel:+919719201111" class="direct-chip" title="Call +91 9719201111 directly">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            <span>+91 97192 01111</span>
+                        </a>
+                        <a href="https://wa.me/919719201111" target="_blank" rel="noopener noreferrer" class="direct-chip" title="Message directly on WhatsApp">
+                            <span>WhatsApp ↗</span>
+                        </a>
                     </div>
-                    <div class="stat-card">
-                        <div class="stat-number">77%</div>
-                        <div class="stat-label">AI Model Accuracy</div>
+
+                    <div class="cta-row">
+                        <a href="#projects" class="btn btn-primary">
+                            <span>Explore Systems &amp; Projects</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </a>
+                        <a href="#contact" class="btn btn-secondary">Direct Contact Hub</a>
+                        <div class="social-pills">
+                            <a href="https://github.com/PrabhavStudent" target="_blank" rel="noopener noreferrer" class="icon-pill" aria-label="GitHub Profile" title="GitHub">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                            </a>
+                            <a href="https://www.linkedin.com/in/prabhav-nirwal/" target="_blank" rel="noopener noreferrer" class="icon-pill" aria-label="LinkedIn Profile" title="LinkedIn">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                            </a>
+                            <a href="https://leetcode.com/u/code_master_31/" target="_blank" rel="noopener noreferrer" class="icon-pill" aria-label="LeetCode Profile" title="LeetCode (code_master_31)">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/></svg>
+                            </a>
+                        </div>
                     </div>
-                    <div class="stat-card">
-                        <div class="stat-number">15%</div>
-                        <div class="stat-label">Error Reduction</div>
+                </div>
+
+                <!-- Right Side Engineering Telemetry / Terminal Card -->
+                <aside class="hero-terminal" aria-label="Engineering Specification Summary">
+                    <div class="terminal-bar">
+                        <div class="terminal-dots" aria-hidden="true">
+                            <span class="dot-red"></span>
+                            <span class="dot-dim"></span>
+                            <span class="dot-dim"></span>
+                        </div>
+                        <span class="terminal-title">prabhav@juit:~/systems — spec.json</span>
+                        <button type="button" class="copy-mini" data-copy="chaudharyprabhav01@gmail.com" title="Copy email">Copy Email</button>
+                    </div>
+                    <div class="terminal-body">
+<pre><code><span class="tok-brace">{</span>
+  <span class="tok-key">"engineer"</span>: <span class="tok-str">"Prabhav Singh"</span>,
+  <span class="tok-key">"location"</span>: <span class="tok-str">"Waknaghat, Solan, HP"</span>,
+  <span class="tok-key">"degree"</span>: <span class="tok-str">"B.Tech CSE (JUIT, 2023–2027)"</span>,
+  <span class="tok-key">"experience"</span>: <span class="tok-red">"Ex-AI/ML Intern @ Diagno+ (Jun–Oct 2026)"</span>,
+  <span class="tok-key">"focus"</span>: [
+    <span class="tok-str">"Healthcare AI &amp; XAI (PyTorch, SHAP)"</span>,
+    <span class="tok-str">"Federated Learning (Flower, FedAvg)"</span>,
+    <span class="tok-str">"FastAPI, React &amp; SQLAlchemy Apps"</span>,
+    <span class="tok-str">"NLP &amp; Quantitative Forecasting"</span>
+  ],
+  <span class="tok-key">"links"</span>: <span class="tok-brace">{</span>
+    <span class="tok-key">"email"</span>: <a href="mailto:chaudharyprabhav01@gmail.com" class="tok-link">"chaudharyprabhav01@gmail.com"</a>,
+    <span class="tok-key">"mobile"</span>: <a href="tel:+919719201111" class="tok-link">"+91 9719201111"</a>,
+    <span class="tok-key">"github"</span>: <a href="https://github.com/PrabhavStudent" target="_blank" rel="noopener noreferrer" class="tok-link">"github.com/PrabhavStudent"</a>
+  <span class="tok-brace">}</span>
+<span class="tok-brace">}</span></code></pre>
+                    </div>
+                    <div class="hero-metrics">
+                        <div class="metric-box">
+                            <span class="metric-val">94.2%</span>
+                            <span class="metric-lbl">FL MRI Accuracy</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-val">879</span>
+                            <span class="metric-lbl">O*NET Roles Indexed</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-val">100+</span>
+                            <span class="metric-lbl">DSA Problems</span>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- About & Education Section -->
+        <section id="about" class="section reveal">
+            <div class="section-header">
+                <span class="section-kicker">01 // OVERVIEW</span>
+                <h2 class="section-title">Engineering Profile &amp; Education</h2>
+            </div>
+
+            <div class="about-grid">
+                <div class="card about-narrative">
+                    <h3>Building Interpretable AI &amp; Scalable Software Systems</h3>
+                    <p>
+                        I am a final-year B.Tech Computer Science &amp; Engineering student at <strong>Jaypee University of Information Technology (JUIT)</strong> with hands-on experience in AI/ML healthcare pipelines, federated medical imaging, and full-stack software engineering.
+                    </p>
+                    <p>
+                        From integrating Explainable AI (<strong>SHAP</strong>, <strong>Integrated Gradients</strong>, <strong>Grad-CAM</strong>) and privacy-preserving <strong>Federated Learning</strong> across ~80,000 MRI scans to deploying FastAPI, React, and PostgreSQL platforms on AWS, Netlify, Vercel, and Render, I focus on reliable, measurable, production-grade engineering.
+                    </p>
+                    <div class="inline-actions">
+                        <a href="https://www.linkedin.com/in/prabhav-nirwal/" target="_blank" rel="noopener noreferrer" class="chip-link">LinkedIn Profile ↗</a>
+                        <a href="https://github.com/PrabhavStudent" target="_blank" rel="noopener noreferrer" class="chip-link">GitHub Repositories ↗</a>
+                        <a href="https://leetcode.com/u/code_master_31/" target="_blank" rel="noopener noreferrer" class="chip-link">LeetCode (code_master_31) ↗</a>
+                    </div>
+                </div>
+
+                <div class="education-stack">
+                    <div class="card edu-card">
+                        <div class="edu-top">
+                            <span class="badge badge-red">2023 – 2027</span>
+                            <span class="edu-loc">Waknaghat, HP</span>
+                        </div>
+                        <h4>Jaypee University of Information Technology (JUIT), Solan</h4>
+                        <p class="edu-degree">Bachelor of Technology in Computer Science &amp; Engineering</p>
+                        <div class="edu-score">CGPA: <strong>7.61 / 10.0</strong></div>
+                    </div>
+
+                    <div class="card edu-card">
+                        <div class="edu-top">
+                            <span class="badge">2021 – 2023</span>
+                            <span class="edu-loc">ISC Board</span>
+                        </div>
+                        <h4>St. Francis School</h4>
+                        <p class="edu-degree">Class XII (Indian School Certificate)</p>
+                        <div class="edu-score">Grade: <strong>88.75%</strong></div>
                     </div>
                 </div>
             </div>
-            <div class="about-image">
-                <!-- Animated code blocks visualization -->
-                <div style="background: var(--dark-lighter); border-radius: 20px; padding: 2rem; border: 1px solid rgba(99, 102, 241, 0.2);">
-                    <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
-                        <span style="width: 12px; height: 12px; border-radius: 50%; background: #ff5f57;"></span>
-                        <span style="width: 12px; height: 12px; border-radius: 50%; background: #ffbd2e;"></span>
-                        <span style="width: 12px; height: 12px; border-radius: 50%; background: #28ca42;"></span>
+        </section>
+
+        <!-- Work Experience & Leadership Section -->
+        <section id="experience" class="section reveal">
+            <div class="section-header">
+                <span class="section-kicker">02 // EXPERIENCE &amp; LEADERSHIP</span>
+                <h2 class="section-title">Industry &amp; Community Impact</h2>
+            </div>
+
+            <div class="timeline">
+                <article class="card timeline-card featured-border">
+                    <div class="timeline-meta">
+                        <div>
+                            <span class="badge badge-red">Ex-Intern &bull; Healthcare AI</span>
+                            <h3>AI/ML Intern — Diagno+</h3>
+                        </div>
+                        <span class="timeline-date">June 2026 – Oct 2026</span>
                     </div>
-                    <pre style="color: var(--primary); font-family: 'Courier New', monospace; font-size: 0.9rem; line-height: 1.5;">
-<span style="color: var(--secondary);">class</span> <span style="color: var(--accent);">Developer</span> {
-  <span style="color: var(--text);">constructor</span>() {
-    <span style="color: var(--secondary);">this</span>.name = <span style="color: #86efac;">"Prabhav Singh"</span>;
-    <span style="color: var(--secondary);">this</span>.role = <span style="color: #86efac;">"Full Stack"</span>;
-    <span style="color: var(--secondary);">this</span>.passion = <span style="color: #86efac;">"∞"</span>;
-  }
-  
-  <span style="color: var(--text);">buildFuture</span>() {
-    <span style="color: var(--secondary);">return</span> <span style="color: #86efac;">"Innovation"</span>;
-  }
-}</pre>
+                    <ul class="detail-list">
+                        <li>Built and optimized <strong>Python</strong> and <strong>PyTorch</strong> data-processing and deep-learning pipelines for healthcare applications, delivering clean, maintainable production modules.</li>
+                        <li>Integrated <strong>Explainable AI (XAI)</strong> techniques including <strong>SHAP</strong> and <strong>Integrated Gradients</strong> to provide transparent feature attributions for clinical model outputs.</li>
+                        <li>Supported end-to-end model testing, debugging, and <strong>AWS-based cloud deployment</strong> in collaboration with the engineering team.</li>
+                    </ul>
+                    <div class="tech-row">
+                        <span class="tag">Python</span>
+                        <span class="tag">PyTorch</span>
+                        <span class="tag">SHAP</span>
+                        <span class="tag">Integrated Gradients</span>
+                        <span class="tag">AWS</span>
+                    </div>
+                </article>
+
+                <article class="card timeline-card">
+                    <div class="timeline-meta">
+                        <div>
+                            <span class="badge">Position of Responsibility</span>
+                            <h3>Senior Member — ACM JUIT Chapter</h3>
+                        </div>
+                        <span class="timeline-date">July 2024 – Dec 2024</span>
+                    </div>
+                    <ul class="detail-list">
+                        <li>Collaborated with faculty and student teams to plan and execute coding competitions, technical workshops, and speaker sessions.</li>
+                        <li>Contributed to organizing technical events that encouraged peer learning, logical thinking, and practical problem-solving across campus.</li>
+                    </ul>
+                    <div class="tech-row">
+                        <span class="tag">Technical Leadership</span>
+                        <span class="tag">Coding Contests</span>
+                        <span class="tag">Workshops</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Research & Featured Projects -->
+        <section id="projects" class="section reveal">
+            <div class="section-header">
+                <span class="section-kicker">03 // RESEARCH &amp; SYSTEMS</span>
+                <h2 class="section-title">Selected Engineering Work</h2>
+            </div>
+
+            <!-- Interactive Filter Bar -->
+            <div class="filter-bar" role="tablist" aria-label="Filter projects by domain">
+                <button type="button" class="filter-btn active" data-filter="all">All Work (4)</button>
+                <button type="button" class="filter-btn" data-filter="ai-ml">AI &amp; Medical Imaging</button>
+                <button type="button" class="filter-btn" data-filter="fullstack">Full-Stack Systems</button>
+                <button type="button" class="filter-btn" data-filter="research">Research &amp; Quant</button>
+            </div>
+
+            <div class="projects-grid" id="projectsGrid">
+                <!-- Project 1: CareerPath AI -->
+                <article class="card project-card" data-category="fullstack ai-ml">
+                    <div class="project-head">
+                        <span class="badge badge-red">Full-Stack AI Platform</span>
+                        <span class="project-date">Nov 2026 – Dec 2026</span>
+                    </div>
+                    <h3>CareerPath AI</h3>
+                    <p class="project-sub">Python, FastAPI, React, SQLAlchemy, Scikit-learn</p>
+                    <ul class="detail-list">
+                        <li>Built a full-stack career intelligence platform over <strong>879 O*NET 31.0 occupations</strong> using FastAPI, React, SQLAlchemy, JWT authentication, and Scikit-learn SOC classification.</li>
+                        <li>Implemented cosine-similarity skill-gap analysis and <strong>A* Search</strong> for cost-optimal learning roadmaps; deployed on Netlify and Render.</li>
+                    </ul>
+                    <div class="tech-row">
+                        <span class="tag">FastAPI</span>
+                        <span class="tag">React</span>
+                        <span class="tag">SQLAlchemy</span>
+                        <span class="tag">Scikit-learn</span>
+                        <span class="tag">A* Search</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://careerpath-ai-official.netlify.app" target="_blank" rel="noopener noreferrer" class="btn-link btn-link-primary">Live App ↗</a>
+                        <a href="https://github.com/PrabhavStudent/careerpath-ai" target="_blank" rel="noopener noreferrer" class="btn-link">GitHub Source ↗</a>
+                    </div>
+                </article>
+
+                <!-- Project 2: FL-Based Alzheimer's Detection -->
+                <article class="card project-card" data-category="ai-ml research">
+                    <div class="project-head">
+                        <span class="badge badge-red">Research Paper &bull; Federated AI</span>
+                        <span class="project-date">Feb 2026 – May 2026</span>
+                    </div>
+                    <h3>FL-Based Alzheimer's Detection</h3>
+                    <p class="project-sub">Python, PyTorch, Flower (FedAvg), DenseNet-121, Flask</p>
+                    <ul class="detail-list">
+                        <li>Implemented federated learning using Flower (FedAvg) and DenseNet-121 across 5 non-IID clients, achieving <strong>94.2% accuracy</strong> on ~<strong>80,000 MRI scans</strong> across four severity stages.</li>
+                        <li>Built bias-field correction preprocessing and a Flask web application supporting MRI uploads, prediction confidence scores, and <strong>Grad-CAM</strong> visual explanations.</li>
+                    </ul>
+                    <div class="tech-row">
+                        <span class="tag">PyTorch</span>
+                        <span class="tag">Flower (FedAvg)</span>
+                        <span class="tag">DenseNet-121</span>
+                        <span class="tag">Grad-CAM</span>
+                        <span class="tag">Flask</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://drive.google.com/file/d/1wkaOoXjt_h-CuLkThHunaivB0rIMZ4y0/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-link btn-link-primary">Read Research Paper (Drive) ↗</a>
+                    </div>
+                </article>
+
+                <!-- Project 3: Stock Market Price Predictor -->
+                <article class="card project-card" data-category="ai-ml research">
+                    <div class="project-head">
+                        <span class="badge">Quantitative NLP &amp; GAN</span>
+                        <span class="project-date">Mar 2025 – May 2025</span>
+                    </div>
+                    <h3>Stock Market Price Predictor</h3>
+                    <p class="project-sub">Python, FinBERT, GAN, NLP</p>
+                    <ul class="detail-list">
+                        <li>Built a news-driven stock forecasting pipeline combining <strong>FinBERT</strong> sentiment classification (<strong>77% accuracy</strong>) with 5+ years of historical market data.</li>
+                        <li>Integrated GAN-generated price dynamics with NLP signals, achieving <strong>15% lower error</strong> compared to an ARIMA baseline.</li>
+                    </ul>
+                    <div class="tech-row">
+                        <span class="tag">Python</span>
+                        <span class="tag">FinBERT</span>
+                        <span class="tag">GAN</span>
+                        <span class="tag">NLP</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/PrabhavStudent/StockMarketPricePredictor" target="_blank" rel="noopener noreferrer" class="btn-link btn-link-primary">GitHub Repository ↗</a>
+                    </div>
+                </article>
+
+                <!-- Project 4: Unofficial E-Commerce Store -->
+                <article class="card project-card" data-category="fullstack">
+                    <div class="project-head">
+                        <span class="badge">Production E-Commerce</span>
+                        <span class="project-date">May 2026 – June 2026</span>
+                    </div>
+                    <h3>Unofficial — E-Commerce Store</h3>
+                    <p class="project-sub">React.js, PostgreSQL, Vercel</p>
+                    <ul class="detail-list">
+                        <li>Built and deployed a production-ready e-commerce web application with end-to-end database schema, backend data flow, and responsive React frontend.</li>
+                        <li>Supports product catalog browsing, cart/checkout flow, and persistent order storage deployed live on Vercel.</li>
+                    </ul>
+                    <div class="tech-row">
+                        <span class="tag">React.js</span>
+                        <span class="tag">PostgreSQL</span>
+                        <span class="tag">Vercel</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://unofficial-store.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-link btn-link-primary">Live Demo ↗</a>
+                        <a href="https://github.com/PrabhavStudent/unofficial-store" target="_blank" rel="noopener noreferrer" class="btn-link">GitHub Source ↗</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Certifications & Achievements Section -->
+        <section id="certifications" class="section reveal">
+            <div class="section-header">
+                <span class="section-kicker">04 // CREDENTIALS &amp; RECOGNITION</span>
+                <h2 class="section-title">Verified Certifications &amp; Achievements</h2>
+            </div>
+
+            <div class="credentials-layout">
+                <div class="certs-column">
+                    <h3 class="sub-heading">Verified Certifications (Google Drive Links)</h3>
+
+                    <a href="https://drive.google.com/file/d/1zVV7jyfpxEG5g6FRk3MjKSVli9BEVWhS/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="card cert-card">
+                        <div class="cert-info">
+                            <span class="cert-issuer">ServiceNow &bull; Issued Nov 26, 2026</span>
+                            <h4>Platform Security and Identity Delivery Accreditation</h4>
+                        </div>
+                        <span class="cert-cta">View Certificate ↗</span>
+                    </a>
+
+                    <a href="https://drive.google.com/file/d/16Q7_vDglV3Doa8_oOJQ5gGnXN8CIz0wP/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="card cert-card">
+                        <div class="cert-info">
+                            <span class="cert-issuer">Infosys Springboard, Infosys Limited &bull; Issued Nov 27, 2024</span>
+                            <h4>Programming Using C++</h4>
+                        </div>
+                        <span class="cert-cta">View Certificate ↗</span>
+                    </a>
+
+                    <a href="https://drive.google.com/file/d/14G83MMonaRm3QlD_hR7BAiHSkfvDjiUA/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="card cert-card">
+                        <div class="cert-info">
+                            <span class="cert-issuer">Infosys Springboard, Infosys Limited &bull; Issued Nov 9, 2024</span>
+                            <h4>Introduction to Python</h4>
+                        </div>
+                        <span class="cert-cta">View Certificate ↗</span>
+                    </a>
+                </div>
+
+                <div class="achievements-column">
+                    <h3 class="sub-heading">Competitive &amp; Hackathon Highlights</h3>
+
+                    <div class="card achieve-card">
+                        <span class="badge badge-red">Finalist</span>
+                        <h4>Expanse 3.0 Hackathon Finalist</h4>
+                        <p>Reached the final round of the intra-college hackathon, demonstrating rapid prototyping, teamwork, and applied problem-solving under tight deadlines.</p>
+                    </div>
+
+                    <div class="card achieve-card">
+                        <span class="badge">100+ Problems &bull; Weekly Contests</span>
+                        <h4>Competitive Programming</h4>
+                        <p>Solved 100+ algorithmic problems and competed in weekly contests to sharpen Data Structures, Algorithms, and optimal runtime engineering.</p>
+                        <a href="https://leetcode.com/u/code_master_31/" target="_blank" rel="noopener noreferrer" class="btn-link btn-link-primary" style="margin-top: 0.9rem;">View LeetCode Profile (code_master_31) ↗</a>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="fade-in">
-        <h2 class="section-title">Technical Arsenal</h2>
-        <div class="skills-grid">
-            <div class="skill-category">
-                <h3>💻 Programming Languages</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">C++</span>
-                    <span class="skill-tag">Python</span>
-                    <span class="skill-tag">Java</span>
-                    <span class="skill-tag">C</span>
-                    <span class="skill-tag">JavaScript</span>
+        <!-- Technical Skills Section -->
+        <section id="skills" class="section reveal">
+            <div class="section-header">
+                <span class="section-kicker">05 // TECHNICAL ARSENAL</span>
+                <h2 class="section-title">Languages, Frameworks &amp; Cloud</h2>
+            </div>
+
+            <div class="skills-grid">
+                <div class="card skill-box">
+                    <h3>Programming Languages</h3>
+                    <div class="tech-row">
+                        <span class="tag">Python</span>
+                        <span class="tag">C++</span>
+                        <span class="tag">Java</span>
+                        <span class="tag">C</span>
+                    </div>
+                </div>
+
+                <div class="card skill-box">
+                    <h3>Computer Science &amp; AI/ML</h3>
+                    <div class="tech-row">
+                        <span class="tag">Data Structures &amp; Algorithms</span>
+                        <span class="tag">OOP</span>
+                        <span class="tag">DBMS</span>
+                        <span class="tag">Machine Learning</span>
+                        <span class="tag">Deep Learning (PyTorch)</span>
+                        <span class="tag">Explainable AI (SHAP, Integrated Gradients, Grad-CAM)</span>
+                        <span class="tag">Federated Learning</span>
+                    </div>
+                </div>
+
+                <div class="card skill-box">
+                    <h3>Software Engineering &amp; Databases</h3>
+                    <div class="tech-row">
+                        <span class="tag">FastAPI</span>
+                        <span class="tag">Flask</span>
+                        <span class="tag">React</span>
+                        <span class="tag">SQLAlchemy</span>
+                        <span class="tag">REST API Development</span>
+                        <span class="tag">MySQL</span>
+                        <span class="tag">MongoDB</span>
+                        <span class="tag">Debugging &amp; Testing</span>
+                        <span class="tag">Code Optimization</span>
+                    </div>
+                </div>
+
+                <div class="card skill-box">
+                    <h3>Tools &amp; Cloud Platforms</h3>
+                    <div class="tech-row">
+                        <span class="tag">Git</span>
+                        <span class="tag">GitHub</span>
+                        <span class="tag">AWS</span>
+                        <span class="tag">Vercel</span>
+                        <span class="tag">Netlify</span>
+                        <span class="tag">Render</span>
+                    </div>
                 </div>
             </div>
-            <div class="skill-category">
-                <h3>🌐 Web Development</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">ReactJS</span>
-                    <span class="skill-tag">NodeJS</span>
-                    <span class="skill-tag">ExpressJS</span>
-                    <span class="skill-tag">NextJS</span>
-                    <span class="skill-tag">MySQL</span>
+        </section>
+
+        <!-- Direct Contact Hub Section -->
+        <section id="contact" class="section reveal">
+            <div class="section-header">
+                <span class="section-kicker">06 // DIRECT CHANNELS</span>
+                <h2 class="section-title">Connect Directly</h2>
+                <p class="section-desc">One-click email, Gmail compose, direct phone call, WhatsApp, or instant message dispatch.</p>
+            </div>
+
+            <div class="contact-layout">
+                <div class="contact-cards">
+                    <!-- Gmail / Email Card -->
+                    <div class="card contact-card">
+                        <div class="contact-card-head">
+                            <span class="contact-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                            </span>
+                            <div>
+                                <span class="contact-label">Email / Gmail</span>
+                                <a href="mailto:chaudharyprabhav01@gmail.com" class="contact-value">chaudharyprabhav01@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-actions">
+                            <a href="mailto:chaudharyprabhav01@gmail.com" class="btn-link btn-link-primary">Mail App ↗</a>
+                            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=chaudharyprabhav01@gmail.com" target="_blank" rel="noopener noreferrer" class="btn-link">Compose in Gmail ↗</a>
+                            <button type="button" class="btn-link copy-btn" data-copy="chaudharyprabhav01@gmail.com">Copy</button>
+                        </div>
+                    </div>
+
+                    <!-- Mobile / Call / WhatsApp Card -->
+                    <div class="card contact-card">
+                        <div class="contact-card-head">
+                            <span class="contact-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            </span>
+                            <div>
+                                <span class="contact-label">Mobile / Direct Call</span>
+                                <a href="tel:+919719201111" class="contact-value">+91 97192 01111</a>
+                            </div>
+                        </div>
+                        <div class="contact-actions">
+                            <a href="tel:+919719201111" class="btn-link btn-link-primary">Call Now ↗</a>
+                            <a href="https://wa.me/919719201111" target="_blank" rel="noopener noreferrer" class="btn-link">WhatsApp ↗</a>
+                            <button type="button" class="btn-link copy-btn" data-copy="+919719201111">Copy</button>
+                        </div>
+                    </div>
+
+                    <!-- Profiles Card -->
+                    <div class="card contact-card">
+                        <div class="contact-card-head">
+                            <span class="contact-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                            </span>
+                            <div>
+                                <span class="contact-label">Engineering Profiles &amp; Location</span>
+                                <span class="contact-value">Waknaghat, Solan, Himachal Pradesh</span>
+                            </div>
+                        </div>
+                        <div class="contact-actions">
+                            <a href="https://www.linkedin.com/in/prabhav-nirwal/" target="_blank" rel="noopener noreferrer" class="btn-link btn-link-primary">LinkedIn ↗</a>
+                            <a href="https://github.com/PrabhavStudent" target="_blank" rel="noopener noreferrer" class="btn-link">GitHub ↗</a>
+                            <a href="https://leetcode.com/u/code_master_31/" target="_blank" rel="noopener noreferrer" class="btn-link">LeetCode ↗</a>
+                        </div>
+                    </div>
                 </div>
-            </div>
-            <div class="skill-category">
-                <h3>🎯 Core Competencies</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Operating Systems</span>
-                    <span class="skill-tag">Database Management</span>
-                    <span class="skill-tag">OOPs</span>
-                    <span class="skill-tag">DSA</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h3>🛠️ Tools & Platforms</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Git</span>
-                    <span class="skill-tag">GitHub</span>
-                    <span class="skill-tag">Vercel</span>
-                    <span class="skill-tag">VS Code</span>
-                </div>
-            </div>
-        </div>
-    </section>
 
-   <!-- Projects Section -->
-<section id="projects" class="projects fade-in">
-<h2 class="section-title">Featured Projects</h2>
-<div class="project-grid">
+                <!-- Direct Quick-Dispatch Email Form -->
+                <form class="card quick-form" id="quickMailForm">
+                    <h3>Quick Direct Dispatch</h3>
+                    <p class="form-note">Draft a note below and launch directly in Gmail or your default mail client — zero third-party middleman.</p>
+                    <label for="msgSubject">Subject</label>
+                    <input type="text" id="msgSubject" placeholder="e.g., AI/ML Engineer Opportunity / Engineering Collaboration" required>
 
-<div class="project-card">
-<div class="project-icon">🛍️</div>
-<h3>Unofficial — E-Commerce Store</h3>
-<p class="date">May 2026 – June 2026</p>
-<ul>
-<li>Built and deployed a production-ready, commercial-grade e-commerce web app using React.js and PostgreSQL</li>
-<li>Designed the full-stack architecture end-to-end — database schema, backend data flow, and responsive frontend</li>
-<li>Handles product catalogs, cart/checkout flow, and persistent order data, deployed live on Vercel</li>
-</ul>
-<p style="margin-top: 1rem;">
-<a href="https://unofficial-store.vercel.app" target="_blank" class="skill-tag">🔗 Live Demo</a>
-<a href="https://github.com/PrabhavStudent/unofficial-store" target="_blank" class="skill-tag">🐙 Code</a>
-</p>
-</div>
+                    <label for="msgBody">Message</label>
+                    <textarea id="msgBody" rows="4" placeholder="Hi Prabhav, I reviewed your portfolio and would like to connect regarding..." required></textarea>
 
-<div class="project-card">
-<div class="project-icon">🧠</div>
-<h3>FL-Based Alzheimer's Detection</h3>
-<p class="date">Feb 2026 – May 2026</p>
-<ul>
-<li>Built a full-stack app with a React frontend and Flask REST API, powered by a Federated Learning backend (Flower, FedAvg, DenseNet-121)</li>
-<li>Achieved 94.2% accuracy across 4 Alzheimer's severity stages on ~80K MRI scans, without sharing raw patient data across 5 simulated clients</li>
-<li>Implemented Grad-CAM visualization, confidence scoring, and DICOM/NIfTI upload support on the frontend</li>
-</ul>
-<p style="margin-top: 1rem;">
-<a href="https://drive.google.com/file/d/1wkaOoXjt_h-CuLkThHunaivB0rIMZ4y0/view?usp=sharing" target="_blank" class="skill-tag">📄 Paper</a>
-</p>
-</div>
-
-</div>
-</section>
-    <!-- Achievements Section -->
-    <section id="achievements" class="achievements fade-in">
-        <h2 class="section-title">Achievements & Leadership</h2>
-        <div class="achievement-cards">
-            <div class="achievement-card">
-                <h3>🚀 Expanse 3.0 Qualifier</h3>
-                <p>Advanced to the next round of Intra-College Hackathon, showcasing exceptional problem-solving abilities and innovative thinking among numerous participants.</p>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Send via Gmail ↗</button>
+                        <button type="button" class="btn btn-secondary" id="sendMailtoBtn">Open Mail App</button>
+                    </div>
+                </form>
             </div>
-            <div class="achievement-card">
-                <h3>👨‍💼 Senior Member, ACM JUIT</h3>
-                <p>Spearheading technical events, coding competitions, and workshops. Collaborating with faculty to design industry-aligned skill development programs for students.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact fade-in">
-        <h2 class="section-title">Let's Connect</h2>
-        <p style="font-size: 1.2rem; margin-bottom: 2rem;">Ready to build something amazing together?</p>
-        <div class="contact-grid">
-            <div class="contact-item">
-                <a href="mailto:chaudharyprabhav01@gmail.com">
-                    <span>📧</span> Email Me
-                </a>
-            </div>
-            <div class="contact-item">
-                <a href="tel:+919719201111">
-                    <span>📱</span> Call Me
-                </a>
-            </div>
-            <div class="contact-item">
-                <a href="https://www.linkedin.com/in/prabhav-nirwal/" target="_blank">
-                    <span>💼</span> LinkedIn
-                </a>
-            </div>
-            <div class="contact-item">
-                <a href="https://github.com/PrabhavStudent" target="_blank">
-                    <span>🐙</span> GitHub
-                </a>
-            </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <div class="social-links">
-                <a href="https://www.linkedin.com/in/prabhav-nirwal/" target="_blank">💼</a>
-                <a href="https://github.com/PrabhavStudent" target="_blank">🐙</a>
-                <a href="mailto:chaudharyprabhav01@gmail.com">📧</a>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="brand-mark">PS</span>
+                <span>Prabhav Singh &bull; B.Tech CSE, JUIT Solan</span>
             </div>
-            <p style="color: var(--text); opacity: 0.7;">© 2025 Prabhav Singh | Crafted with passion & code</p>
+            <div class="footer-links">
+                <a href="mailto:chaudharyprabhav01@gmail.com">chaudharyprabhav01@gmail.com</a>
+                <a href="tel:+919719201111">+91 97192 01111</a>
+                <a href="https://github.com/PrabhavStudent" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/prabhav-nirwal/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://leetcode.com/u/code_master_31/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+            </div>
+            <p class="footer-copy">&copy; 2026 Prabhav Singh. Engineered in Red &amp; Obsidian.</p>
         </div>
     </footer>
+
+    <!-- Command Palette (Ctrl+K) -->
+    <div class="modal-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-labelledby="cmdTitle" hidden>
+        <div class="cmd-panel">
+            <div class="cmd-search-wrap">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="text" id="cmdInput" placeholder="Jump to section, copy email/phone, or open link..." aria-label="Command palette search">
+                <kbd id="cmdTitle">ESC</kbd>
+            </div>
+            <ul class="cmd-list" id="cmdList"></ul>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script src="script.js"></script>
 </body>
