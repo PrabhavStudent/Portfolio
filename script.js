@@ -1,175 +1,242 @@
+(() => {
+    const EMAIL = 'chaudharyprabhav01@gmail.com';
+    const PHONE = '+919719201111';
 
-        // Particle Generation
-        function createParticles() {
-            const particlesContainer = document.getElementById('particles');
-            const particleCount = 50;
-            
-            for (let i = 0; i < particleCount; i++) {
-                const particle = document.createElement('div');
-                particle.className = 'particle';
-                particle.style.left = Math.random() * 100 + '%';
-                particle.style.animationDelay = Math.random() * 15 + 's';
-                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
-                particlesContainer.appendChild(particle);
-            }
+    // Subtle floating crimson particles
+    function initParticles() {
+        const container = document.getElementById('particles');
+        if (!container || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        for (let i = 0; i < 28; i++) {
+            const dot = document.createElement('span');
+            dot.className = 'particle';
+            dot.style.left = `${Math.random() * 100}%`;
+            dot.style.animationDelay = `${Math.random() * 14}s`;
+            dot.style.animationDuration = `${12 + Math.random() * 10}s`;
+            container.appendChild(dot);
+        }
+    }
+
+    // Scroll progress & sticky header
+    const navbar = document.getElementById('navbar');
+    const scrollProgress = document.getElementById('scrollProgress');
+    const navLinksAll = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('main section[id]');
+
+    function onScroll() {
+        const y = window.scrollY;
+        if (navbar) {
+            navbar.classList.toggle('scrolled', y > 40);
+        }
+        if (scrollProgress) {
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? (y / docHeight) * 100 : 0;
+            scrollProgress.style.width = `${Math.min(100, Math.max(0, pct))}%`;
         }
 
-        // Navbar scroll effect
-        window.addEventListener('scroll', () => {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
+        let currentId = '';
+        sections.forEach(sec => {
+            if (y >= sec.offsetTop - 150) {
+                currentId = sec.id;
             }
         });
+        navLinksAll.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+        });
+    }
 
-        // Mobile menu toggle
-        const menuToggle = document.getElementById('menuToggle');
-        const navLinks = document.getElementById('navLinks');
-        
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Mobile drawer
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    if (menuToggle && navLinks) {
         menuToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
+            const isOpen = navLinks.classList.toggle('active');
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
         });
-
-        // Close mobile menu on link click
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
+        navLinks.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => {
                 navLinks.classList.remove('active');
+                menuToggle.setAttribute('aria-expanded', 'false');
             });
         });
+    }
 
-        // Smooth scroll for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Intersection Observer for fade-in animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.fade-in').forEach(el => {
-            observer.observe(el);
-        });
-
-        // Dynamic typing effect for hero tagline
-        const tagline = document.querySelector('.tagline');
-        const taglines = [
-            'Full Stack Developer | AI Enthusiast | Problem Solver',
-            'Building Tomorrow\'s Technology Today',
-            'Transforming Ideas into Digital Reality'
-        ];
-        let taglineIndex = 0;
-        
-        function typeTagline() {
-            taglineIndex = (taglineIndex + 1) % taglines.length;
-            tagline.style.opacity = '0';
-            setTimeout(() => {
-                tagline.textContent = taglines[taglineIndex];
-                tagline.style.opacity = '0.9';
-            }, 500);
-        }
-
-        setInterval(typeTagline, 4000);
-
-        // Add hover effect to skill tags
-        document.querySelectorAll('.skill-tag').forEach(tag => {
-            tag.addEventListener('mouseenter', function() {
-                this.style.transform = 'scale(1.1) rotate(2deg)';
-            });
-            tag.addEventListener('mouseleave', function() {
-                this.style.transform = 'scale(1) rotate(0deg)';
-            });
-        });
-
-        // Parallax effect for hero background
-        window.addEventListener('scroll', () => {
-            const scrolled = window.pageYOffset;
-            const heroBg = document.querySelector('.hero-bg');
-            if (heroBg) {
-                heroBg.style.transform = `translateY(${scrolled * 0.5}px)`;
+    // Reveal sections on scroll
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                revealObserver.unobserve(entry.target);
             }
         });
+    }, { threshold: 0.08 });
 
-        // Count-up animation for stats
-        function animateValue(element, start, end, duration) {
-            let startTimestamp = null;
-            const step = (timestamp) => {
-                if (!startTimestamp) startTimestamp = timestamp;
-                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-                const value = Math.floor(progress * (end - start) + start);
-                element.textContent = value + (element.textContent.includes('%') ? '%' : '+');
-                if (progress < 1) {
-                    window.requestAnimationFrame(step);
-                }
-            };
-            window.requestAnimationFrame(step);
-        }
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-        // Trigger count animation when stats are visible
-        const statsObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
-                    entry.target.classList.add('animated');
-                    const statNumbers = entry.target.querySelectorAll('.stat-number');
-                    statNumbers.forEach(stat => {
-                        const value = parseInt(stat.textContent);
-                        animateValue(stat, 0, value, 2000);
-                    });
-                }
-            });
-        }, { threshold: 0.5 });
-
-        document.querySelectorAll('.stats').forEach(el => {
-            statsObserver.observe(el);
-        });
-
-        // Add magnetic effect to buttons
-        document.querySelectorAll('.btn').forEach(btn => {
-            btn.addEventListener('mousemove', (e) => {
-                const rect = btn.getBoundingClientRect();
-                const x = e.clientX - rect.left - rect.width / 2;
-                const y = e.clientY - rect.top - rect.height / 2;
-                
-                btn.style.transform = `translate(${x * 0.1}px, ${y * 0.1}px)`;
-            });
-            
-            btn.addEventListener('mouseleave', () => {
-                btn.style.transform = 'translate(0, 0)';
-            });
-        });
-
-        // Initialize particles on load
-        createParticles();
-
-        // Add loading animation
-        window.addEventListener('load', () => {
-            document.body.style.opacity = '0';
+    // Role rotator
+    const roles = [
+        'AI/ML & Full-Stack Systems Engineer',
+        'Explainable AI & Healthcare ML Engineer',
+        'Federated Learning & PyTorch Builder',
+        'FastAPI, React & Cloud Engineer'
+    ];
+    const typedRoleEl = document.getElementById('typedRole');
+    let roleIdx = 0;
+    if (typedRoleEl) {
+        setInterval(() => {
+            roleIdx = (roleIdx + 1) % roles.length;
+            typedRoleEl.style.opacity = '0';
             setTimeout(() => {
-                document.body.style.transition = 'opacity 1s ease';
-                document.body.style.opacity = '1';
-            }, 100);
-        });
+                typedRoleEl.textContent = roles[roleIdx];
+                typedRoleEl.style.opacity = '1';
+            }, 220);
+        }, 3800);
+        typedRoleEl.style.transition = 'opacity 0.22s ease';
+    }
 
-        // Console Easter Egg
-        console.log('%c Welcome to Prabhav\'s Portfolio! 🚀', 'background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-size: 20px; padding: 10px; border-radius: 5px;');
-        console.log('%c Looking for a passionate developer? Let\'s connect!', 'color: #667eea; font-size: 14px; font-weight: bold;');
+    // Toast helper & clipboard copy
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+    function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    }
+
+    async function copyText(val) {
+        try {
+            await navigator.clipboard.writeText(val);
+            showToast(`Copied: ${val}`);
+        } catch {
+            showToast(val);
+        }
+    }
+
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+        btn.addEventListener('click', () => copyText(btn.getAttribute('data-copy')));
+    });
+
+    // Project category filtering
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const filter = btn.getAttribute('data-filter');
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            projectCards.forEach(card => {
+                const cats = card.getAttribute('data-category') || '';
+                const show = filter === 'all' || cats.includes(filter);
+                card.classList.toggle('hidden-card', !show);
+            });
+        });
+    });
+
+    // Quick Direct Dispatch Form (Gmail + Mailto)
+    const quickForm = document.getElementById('quickMailForm');
+    const sendMailtoBtn = document.getElementById('sendMailtoBtn');
+
+    function getDraftFields() {
+        const subject = (document.getElementById('msgSubject')?.value || '').trim() || 'Connecting from your Portfolio';
+        const body = (document.getElementById('msgBody')?.value || '').trim() || 'Hi Prabhav,';
+        return { subject, body };
+    }
+
+    if (quickForm) {
+        quickForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const { subject, body } = getDraftFields();
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+            showToast('Opening Gmail compose...');
+        });
+    }
+
+    if (sendMailtoBtn) {
+        sendMailtoBtn.addEventListener('click', () => {
+            const { subject, body } = getDraftFields();
+            window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        });
+    }
+
+    // Command Palette (Ctrl+K / Cmd+K)
+    const cmdModal = document.getElementById('cmdModal');
+    const cmdTrigger = document.getElementById('cmdTrigger');
+    const cmdInput = document.getElementById('cmdInput');
+    const cmdList = document.getElementById('cmdList');
+
+    function closeCmd() {
+        if (cmdModal) cmdModal.hidden = true;
+    }
+
+    const commands = [
+        { label: 'Compose Direct Gmail to Prabhav', hint: 'Gmail', action: () => window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}`, '_blank', 'noopener,noreferrer') },
+        { label: 'Open Default Mail App (mailto:)', hint: EMAIL, action: () => { window.location.href = `mailto:${EMAIL}`; } },
+        { label: 'Copy Email Address', hint: 'Clipboard', action: () => copyText(EMAIL) },
+        { label: 'Call Mobile Directly (+91 9719201111)', hint: 'tel:', action: () => { window.location.href = `tel:${PHONE}`; } },
+        { label: 'Message on WhatsApp', hint: 'WhatsApp', action: () => window.open('https://wa.me/919719201111', '_blank', 'noopener,noreferrer') },
+        { label: 'Copy Mobile Number', hint: 'Clipboard', action: () => copyText(PHONE) },
+        { label: 'Jump to Research & Projects', hint: '#projects', action: () => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Jump to Verified Certifications', hint: '#certifications', action: () => document.getElementById('certifications')?.scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Open GitHub (PrabhavStudent)', hint: 'External', action: () => window.open('https://github.com/PrabhavStudent', '_blank', 'noopener,noreferrer') },
+        { label: 'Open LinkedIn (prabhav-nirwal)', hint: 'External', action: () => window.open('https://www.linkedin.com/in/prabhav-nirwal/', '_blank', 'noopener,noreferrer') },
+        { label: 'Open LeetCode (code_master_31)', hint: 'External', action: () => window.open('https://leetcode.com/u/code_master_31/', '_blank', 'noopener,noreferrer') },
+        { label: 'Open CareerPath AI Live App', hint: 'Netlify', action: () => window.open('https://careerpath-ai-official.netlify.app', '_blank', 'noopener,noreferrer') }
+    ];
+
+    function renderCommands(query = '') {
+        if (!cmdList) return;
+        const q = query.trim().toLowerCase();
+        const matches = commands.filter(c => c.label.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q));
+        cmdList.innerHTML = '';
+        matches.forEach(item => {
+            const li = document.createElement('li');
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'cmd-item';
+            btn.innerHTML = `<span>${item.label}</span><span>${item.hint}</span>`;
+            btn.addEventListener('click', () => {
+                closeCmd();
+                item.action();
+            });
+            li.appendChild(btn);
+            cmdList.appendChild(li);
+        });
+    }
+
+    function openCmd() {
+        if (!cmdModal) return;
+        cmdModal.hidden = false;
+        renderCommands('');
+        if (cmdInput) {
+            cmdInput.value = '';
+            setTimeout(() => cmdInput.focus(), 20);
+        }
+    }
+
+    if (cmdTrigger) cmdTrigger.addEventListener('click', openCmd);
+    if (cmdInput) cmdInput.addEventListener('input', (e) => renderCommands(e.target.value));
+    if (cmdModal) {
+        cmdModal.addEventListener('click', (e) => {
+            if (e.target === cmdModal) closeCmd();
+        });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (cmdModal && !cmdModal.hidden) closeCmd();
+            else openCmd();
+        } else if (e.key === 'Escape') {
+            closeCmd();
+        }
+    });
+
+    initParticles();
+})();
